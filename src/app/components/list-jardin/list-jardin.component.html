@@ -1,0 +1,50 @@
+<div class="container">
+  <div class="header">
+    <h1>Liste des Jardins</h1>
+    <a routerLink="/ajout-jardin" class="btn btn-primary">+ Ajouter un Jardin</a>
+  </div>
+
+  <div *ngIf="error" class="error-alert">
+    <p>{{ error }}</p>
+    <button (click)="loadJardins()" class="btn btn-primary">Réessayer</button>
+  </div>
+
+  <div *ngIf="loading" class="loading-message">
+    <p>Chargement des jardins...</p>
+  </div>
+
+  <div *ngIf="!loading && !error && jardins.length === 0" class="empty-message">
+    <p>Aucun jardin trouvé. <a routerLink="/ajout-jardin">Ajouter un jardin</a></p>
+  </div>
+
+  <table *ngIf="!loading && jardins.length > 0" class="table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Adresse</th>
+        <th>Surface (m²)</th>
+        <th>Date d'Entretien</th>
+        <th>Statut</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let jardin of jardins">
+        <td>{{ jardin.id }}</td>
+        <td>{{ jardin.adresse }}</td>
+        <td>{{ jardin.surface }}</td>
+        <td>{{ jardin.dateentretien | date: 'dd/MM/yyyy' }}</td>
+        <td>
+          <span [class.status-active]="jardin.statut" [class.status-inactive]="!jardin.statut">
+            {{ getStatutLabel(jardin.statut) }}
+          </span>
+        </td>
+        <td class="actions">
+          <a [routerLink]="['/details-jardin', jardin.id]" class="btn btn-info">Détails</a>
+          <a [routerLink]="['/modifier-jardin', jardin.id]" class="btn btn-warning">Modifier</a>
+          <button (click)="deleteJardin(jardin.id)" class="btn btn-danger">Supprimer</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

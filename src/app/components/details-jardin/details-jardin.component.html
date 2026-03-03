@@ -1,0 +1,60 @@
+<div class="container">
+  <div *ngIf="loading" class="loading-message">
+    <p>Chargement...</p>
+  </div>
+
+  <div *ngIf="!loading && notFound" class="error-message">
+    <h2>Jardin non trouvé</h2>
+    <p>Le jardin que vous recherchez n'existe pas.</p>
+    <a routerLink="/list-jardin" class="btn btn-primary">Retour à la liste</a>
+  </div>
+
+  <div *ngIf="!loading && error" class="error-alert">
+    <p>{{ error }}</p>
+  </div>
+
+  <div *ngIf="!loading && jardin" class="details-wrapper">
+    <div class="header">
+      <h1>Détails du Jardin</h1>
+      <button (click)="backToList()" class="btn btn-primary">← Retour</button>
+    </div>
+
+    <div class="details-card">
+      <div class="detail-item">
+        <label>ID</label>
+        <p>{{ jardin.id }}</p>
+      </div>
+
+      <div class="detail-item">
+        <label>Adresse</label>
+        <p>{{ jardin.adresse }}</p>
+      </div>
+
+      <div class="detail-item">
+        <label>Surface</label>
+        <p>{{ jardin.surface }} m²</p>
+      </div>
+
+      <div class="detail-item">
+        <label>Date d'Entretien</label>
+        <p>{{ jardin.dateentretien | date: 'dd/MM/yyyy' }}</p>
+      </div>
+
+      <div class="detail-item">
+        <label>Statut</label>
+        <p>
+          <span [class.status-active]="jardin.statut" [class.status-inactive]="!jardin.statut">
+            {{ getStatutLabel(jardin.statut) }}
+          </span>
+        </p>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button (click)="editJardin()" class="btn btn-warning">Modifier</button>
+      <button (click)="deleteJardin()" [disabled]="deleting" class="btn btn-danger">
+        {{ deleting ? 'Suppression...' : 'Supprimer' }}
+      </button>
+    </div>
+  </div>
+</div>
